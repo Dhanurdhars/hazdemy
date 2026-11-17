@@ -1,7 +1,8 @@
 // GET   /api/admin/enquiries             → all enquiries + stats
 // GET   /api/admin/enquiries?format=csv  → CSV download
 // PATCH /api/admin/enquiries?id=…        → { status }
-import { hvals, hget, hset, storageKind, overLimit } from '../../lib/store.js';
+// DELETE /api/admin/enquiries?id=…       → removes one enquiry (e.g. a test submission)
+import { hvals, hget, hset, hdel, storageKind, overLimit } from '../../lib/store.js';
 import { getCatalog } from '../../lib/courses.js';
 import { mailEnabled } from '../../lib/mailer.js';
 import { allow, send, jsonBody, requireAdmin, clientIp } from '../../lib/http.js';
@@ -10,10 +11,16 @@ const STATUSES = ['new', 'contacted', 'quoted', 'won', 'closed'];
 const COLS = ['createdAt', 'status', 'first', 'last', 'email', 'phone', 'company', 'courseCode', 'courseName', 'subject', 'notes'];
 
 export default async function handler(req, res) {
-  if (!allow(req, res, ['GET', 'PATCH'])) return;
+  if (!allow(req, res, ['GET', 'PATCH', 'DELETE'])) return;
   try {
     if (await overLimit(`adm:${clientIp(req)}`, 300, 900)) return send(res, 429, { error: 'Too many requests' });
     if (!requireAdmin(req, res)) return;
+
+    if (req.method === 'DELETE') {
+      const id = String(req.query?.id || '');
+      if (!(await hdel('enquiries', id))) return send(res, 404, { error: 'Enquiry not found' });
+      return send(res, 200, { deleted: id });
+    }
 
     if (req.method === 'PATCH') {
       const id = String(req.query?.id || '');

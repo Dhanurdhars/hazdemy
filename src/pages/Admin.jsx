@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useMemo, useState } from 'react';
 import { PageHead } from '../components/UI';
-import { Download, Key, Reset, Search } from '../components/Icons';
+import { Download, Key, Reset, Search, Trash } from '../components/Icons';
 import { toast } from '../lib/toast';
 import AdminAnalytics from '../components/AdminAnalytics';
 
@@ -49,6 +49,17 @@ export default function Admin() {
     setRows((r) => r.map((x) => (x.id === id ? { ...x, status } : x)));
     try { await api(`/api/admin/enquiries?id=${encodeURIComponent(id)}`, { method: 'PATCH', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ status }) }); toast('Status updated'); }
     catch (e) { setErr(e.message); load(); }
+  };
+
+  // Removes an enquiry for good (e.g. a test submission), after a confirmation.
+  const remove = async (r) => {
+    if (!window.confirm(`Delete the enquiry from ${r.first} ${r.last} (${r.email})${r.courseCode ? ` about ${r.courseCode}` : ''}?\nThis cannot be undone.`)) return;
+    try {
+      await api(`/api/admin/enquiries?id=${encodeURIComponent(r.id)}`, { method: 'DELETE' });
+      setRows((x) => x.filter((e) => e.id !== r.id));
+      setStats((s) => s && { ...s, total: s.total - 1, byStatus: { ...s.byStatus, [r.status]: Math.max(0, (s.byStatus[r.status] || 1) - 1) } });
+      toast('Enquiry deleted');
+    } catch (e) { setErr(e.message); load(); }
   };
 
   const exportCSV = async () => {
@@ -143,7 +154,8 @@ export default function Admin() {
                 <td data-l="Contact"><b>{r.first} {r.last}</b><br /><a href={`mailto:${r.email}`}>{r.email}</a>{r.phone && <><br />{r.phone}</>}{r.company && <><br /><span style={{ color: 'var(--ink-3)' }}>{r.company}</span></>}</td>
                 <td data-l="Course">{r.courseCode ? <><span className="code">{r.courseCode}</span><br />{r.courseName}</> : <span style={{ color: 'var(--ink-3)' }}>Not specified</span>}</td>
                 <td data-l="Subject"><div style={{ whiteSpace: 'pre-line' }}>{r.subject}</div>{r.notes && <div style={{ marginTop: 6, color: 'var(--ink-3)', whiteSpace: 'pre-line' }}>{r.notes}</div>}</td>
-                <td data-l="Status"><select className="sel" value={r.status} onChange={(e) => setStatus(r.id, e.target.value)}>{STATUSES.map((s) => <option key={s}>{s}</option>)}</select></td>
+                <td data-l="Status"><select className="sel" value={r.status} onChange={(e) => setStatus(r.id, e.target.value)}>{STATUSES.map((s) => <option key={s}>{s}</option>)}</select>
+                  <button type="button" className="adm-del" onClick={() => remove(r)} aria-label={`Delete enquiry from ${r.first} ${r.last}`}><Trash />Delete</button></td>
               </tr>
             ))}</tbody>
           </table></div>
