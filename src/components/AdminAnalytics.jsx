@@ -11,17 +11,35 @@ const pageName = (path) => PAGE_NAMES[path] || byCode[decodeURIComponent(path.ma
 
 /** "Website analytics" tab of /admin: Google Analytics numbers fetched by the API with a read-only service account. */
 export default function AdminAnalytics({ api }) {
-  const [days, setDays] = useState(28);
+  // A preset ({ days }) or a custom range ({ start, end } as YYYY-MM-DD)
+  const [range, setRange] = useState({ days: 28 });
+  const [custom, setCustom] = useState(false);
+  const [from, setFrom] = useState('');
+  const [to, setTo] = useState('');
   const [data, setData] = useState(null);
   const [err, setErr] = useState('');
   const [loading, setLoading] = useState(false);
 
   const load = useCallback(async (fresh) => {
     setLoading(true); setErr('');
-    try { setData(await api(`/api/admin/analytics?days=${days}${fresh ? '&fresh=1' : ''}`)); }
+    const q = range.days ? `days=${range.days}` : `start=${range.start}&end=${range.end}`;
+    try { setData(await api(`/api/admin/analytics?${q}${fresh ? '&fresh=1' : ''}`)); }
     catch (e) { setErr(e.message); }
     finally { setLoading(false); }
-  }, [api, days]);
+  }, [api, range]);
+
+  const pickPreset = (d) => { setCustom(false); setRange({ days: d }); };
+  const openCustom = () => {
+    setCustom(true);
+    if (data) { setFrom(from || data.start); setTo(to || data.end); }
+  };
+  const applyCustom = (e) => {
+    e.preventDefault();
+    if (!from || !to) return setErr('Pick a start and an end date.');
+    if (from > to) return setErr('The start date must be on or before the end date.');
+    setRange({ start: from, end: to });
+  };
+  const today = new Date().toLocaleDateString('en-CA'); // YYYY-MM-DD in local time
   useEffect(() => { load(); }, [load]);
 
   if (data && !data.configured) return <Setup />;
@@ -31,8 +49,19 @@ export default function AdminAnalytics({ api }) {
     <div className="ga">
       <div className="ga-filters">
         <div className="seg" role="group" aria-label="Date range">
-          {RANGES.map(([d, label]) => <button key={d} className={d === days ? 'on' : ''} aria-pressed={d === days} onClick={() => setDays(d)}>{label}</button>)}
+          {RANGES.map(([d, label]) => {
+            const on = !custom && range.days === d;
+            return <button key={d} className={on ? 'on' : ''} aria-pressed={on} onClick={() => pickPreset(d)}>{label}</button>;
+          })}
+          <button className={custom ? 'on' : ''} aria-pressed={custom} onClick={openCustom}>Custom</button>
         </div>
+        {custom && (
+          <form className="ga-dates" onSubmit={applyCustom}>
+            <label>From <input type="date" value={from} max={to || today} min="2015-08-14" onChange={(e) => setFrom(e.target.value)} required /></label>
+            <label>To <input type="date" value={to} min={from} max={today} onChange={(e) => setTo(e.target.value)} required /></label>
+            <button className="btn btn-primary sm" type="submit">Apply</button>
+          </form>
+        )}
         <button className="btn btn-ghost sm" onClick={() => load(true)}><Reset /> Refresh</button>
         {data && <span className="ga-meta">{day(data.start)} – {day(data.end)} · updated {new Date(data.generatedAt).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}</span>}
       </div>

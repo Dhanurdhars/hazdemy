@@ -885,3 +885,9 @@ section.bot{padding:0}
 .adm-del{display:inline-flex;align-items:center;gap:6px;margin-top:8px;padding:5px 10px;border-radius:8px;border:1px solid var(--line);background:transparent;color:var(--ink-3);font-size:12.5px;font-weight:600;cursor:pointer}
 .adm-del svg{width:14px;height:14px}
 .adm-del:hover{border-color:var(--danger);color:var(--danger);background:color-mix(in srgb,var(--danger) 8%,transparent)}
+
+/* Admin analytics: custom date range */
+.ga-dates{display:inline-flex;align-items:center;gap:10px;flex-wrap:wrap}
+.ga-dates label{display:inline-flex;align-items:center;gap:6px;font-size:13.5px;font-weight:600;color:var(--ink-2)}
+.ga-dates input{font:inherit;font-weight:500;padding:7px 10px;border-radius:10px;border:1px solid var(--line);background:var(--surface);color:var(--ink);color-scheme:light dark}
+.ga-dates input:focus-visible{outline:2px solid var(--ink);outline-offset:1px}
