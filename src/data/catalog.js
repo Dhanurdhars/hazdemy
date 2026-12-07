@@ -103,5 +103,10 @@ export const SESSIONS = [
   session('HAZ-DA-0009', 'InfoSphere DataStage 11.7 Developers', 'V010009G', Date.UTC(2026, 11, 7, 7), 5, '8 am–1 pm', 'CET', 'Praveen Chinthala'),
 ];
 export const bySession = Object.fromEntries(SESSIONS.map((s) => [s.id, s]));
+
+// Next year's public virtual classes are announced as "coming soon" (Training page, home page, chatbot)
+// until the first paid class of that year is added to SESSIONS above, which hides the notice by itself.
+export const NEXT_YEAR = 2027;
+export const nextYearComingSoon = () => !SESSIONS.some((s) => !s.free && new Date(s.days[0]).getUTCFullYear() >= NEXT_YEAR);
 /** Sessions not yet over, optionally only those of one course. */
 export const openSessions = (code, now = Date.now()) => SESSIONS.filter((s) => now < s.end && (!code || s.code === code));

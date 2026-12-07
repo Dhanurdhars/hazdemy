@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useState } from 'react';
 import { Link, useLocation, useSearchParams } from 'react-router-dom';
-import { AREAS, COURSES, LEVELS, TRACKS, count, areaOf, openSessions } from '../data/catalog';
+import { AREAS, COURSES, LEVELS, TRACKS, count, areaOf, openSessions, NEXT_YEAR, nextYearComingSoon } from '../data/catalog';
 import { hours, askPath, coursePath } from '../lib/format';
 import { AskButton, CourseCard, LevelBars, PageHead } from '../components/UI';
 import { Arrow, Clock, Download, Grid, Search, Table } from '../components/Icons';
@@ -50,7 +50,8 @@ const monthName = (t) => new Date(t).toLocaleString('en-US', { month: 'long', ti
 /** Announcement of the upcoming public virtual classes (or, with `free`, the free ones), until the last one ends. */
 function VirtualClasses({ free = false }) {
   const list = openSessions().filter((s) => s.free === free);
-  if (!list.length) return null;
+  const soon = !free && nextYearComingSoon();
+  if (!list.length) return soon ? <ComingSoon /> : null;
   const now = monthName(Date.now());
   const months = [...new Set(list.map((s) => monthName(s.days[0])))].map((m) => (m === now ? 'this month' : `in ${m}`));
   const id = free ? 'free-classes' : 'public-classes';
@@ -63,6 +64,7 @@ function VirtualClasses({ free = false }) {
         <p>{free
           ? 'Short live sessions on Zoom, free and open to everyone. Register on Zoom to get your joining link.'
           : 'Instructor-led online classes open to individuals and small teams. Pick a date and enroll — we will confirm your seat and send joining details.'}</p>
+        {soon && <p className="vclass-soon"><b>Last classes of {NEXT_YEAR - 1}.</b> Our {NEXT_YEAR} public virtual classroom schedule is coming soon — check back soon!</p>}
       </div>
       <ul className="vclass-list">{list.map((s) => (
         <li key={s.id}>
@@ -72,6 +74,23 @@ function VirtualClasses({ free = false }) {
           <EnrollLink className="btn btn-primary sm" s={s}> <Arrow /></EnrollLink>
         </li>
       ))}</ul>
+    </section>
+  );
+}
+
+/** Shown in place of the public classes once this year's have ended and next year's are not scheduled yet. */
+function ComingSoon() {
+  return (
+    <section className="vclass vclass-next reveal" id="public-classes" aria-labelledby="public-classes-h">
+      <div className="vclass-head">
+        <span className="eyebrow">Live virtual classes</span>
+        <h2 id="public-classes-h">{NEXT_YEAR} public virtual classes are coming soon</h2>
+      </div>
+      <div className="vclass-next-body">
+        <p>Thank you to everyone who joined our public virtual classes this year! We are putting together the {NEXT_YEAR} schedule now. Check back soon to see the new dates.</p>
+        <p>Need training sooner? We run private classes for your team on any course, on your dates.</p>
+        <Link className="btn btn-primary sm" to="/contact">Contact us <Arrow /></Link>
+      </div>
     </section>
   );
 }

@@ -891,3 +891,10 @@ section.bot{padding:0}
 .ga-dates label{display:inline-flex;align-items:center;gap:6px;font-size:13.5px;font-weight:600;color:var(--ink-2)}
 .ga-dates input{font:inherit;font-weight:500;padding:7px 10px;border-radius:10px;border:1px solid var(--line);background:var(--surface);color:var(--ink);color-scheme:light dark}
 .ga-dates input:focus-visible{outline:2px solid var(--ink);outline-offset:1px}
+
+/* Public classes: "next year coming soon" notice */
+.vclass-soon{margin-top:4px;padding:10px 12px;border-radius:12px;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.22);color:#fff3f1 !important}
+.vclass-soon b{color:#f7cf7a}
+.vclass-next-body{padding:28px;display:flex;flex-direction:column;justify-content:center;align-items:flex-start;gap:12px;color:var(--ink-2);line-height:1.6}
+.vclass-next-body p:first-child{font-size:16px;color:var(--ink)}
+@media (max-width:760px){.vclass-next-body{padding:22px}}

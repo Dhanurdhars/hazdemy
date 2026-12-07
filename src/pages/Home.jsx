@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
-import { AREAS, COURSES, PRODUCTS, byCode, count, openSessions } from '../data/catalog';
+import { AREAS, COURSES, PRODUCTS, byCode, count, openSessions, NEXT_YEAR, nextYearComingSoon } from '../data/catalog';
 import { AreaIcon, Arrow, Clock } from '../components/Icons';
 import { CourseCard, CTA } from '../components/UI';
 import Stamp from '../components/Stamp';
@@ -44,9 +44,13 @@ export default function Home() {
                 <input value={q} onChange={(e) => setQ(e.target.value)} placeholder={`Search ${COURSES.length} courses — e.g. DataStage, Maximo, Guardium`} aria-label="Search courses" />
                 <button className="btn btn-primary" type="submit">Search</button>
               </form>
-              {classes.some((s) => !s.free) && (
+              {classes.some((s) => !s.free) ? (
                 <Link className="btn hero-classes reveal" to="/training#public-classes">
                   <Clock />Public classroom courses<Arrow />
+                </Link>
+              ) : nextYearComingSoon() && (
+                <Link className="btn hero-classes reveal" to="/training#public-classes">
+                  <Clock />{NEXT_YEAR} public classes coming soon<Arrow />
                 </Link>
               )}
               <div className="hero-tags reveal">Popular: {['DataStage', 'Cloud Pak for Data', 'Maximo', 'Cognos', 'Guardium'].map((t) => <Link key={t} to={`/training?q=${encodeURIComponent(t)}`}>{t}</Link>)}</div>
