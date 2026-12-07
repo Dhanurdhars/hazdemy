@@ -67,7 +67,7 @@ export const COMPANY = {
   stats: { satisfaction: 98, solutions: 3000, instructors: 750 },
 };
 
-// Public virtual classes, in date order. Each is announced (banner, course page, catalog, chatbot) until its last day ends.
+// Public virtual classes, in date order. Each is announced (banner, course page, catalog, chatbot) until its first day starts.
 // `start` is the first day's start in UTC; the class runs the same hours on `days` consecutive days (3 unless set).
 // US Eastern is EST (UTC−5) and Central European is CET (UTC+1) for all of these dates.
 // A `free` class costs nothing; with a `register` link (its Zoom registration page) the Register buttons open that page
@@ -108,5 +108,5 @@ export const bySession = Object.fromEntries(SESSIONS.map((s) => [s.id, s]));
 // until the first paid class of that year is added to SESSIONS above, which hides the notice by itself.
 export const NEXT_YEAR = 2027;
 export const nextYearComingSoon = () => !SESSIONS.some((s) => !s.free && new Date(s.days[0]).getUTCFullYear() >= NEXT_YEAR);
-/** Sessions not yet over, optionally only those of one course. */
-export const openSessions = (code, now = Date.now()) => SESSIONS.filter((s) => now < s.end && (!code || s.code === code));
+/** Sessions that have not started yet, optionally only those of one course. A class leaves the site once its first day starts. */
+export const openSessions = (code, now = Date.now()) => SESSIONS.filter((s) => now < s.days[0] && (!code || s.code === code));

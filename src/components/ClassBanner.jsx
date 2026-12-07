@@ -18,10 +18,10 @@ export function phase(s, now) {
   return null;
 }
 
-/** The current time, re-read every second until the last public class is over. */
+/** The current time, re-read every second until the last public class has started. */
 export function useNow() {
   const [now, setNow] = useState(Date.now);
-  const done = now >= Math.max(...SESSIONS.map((s) => s.end));
+  const done = now >= Math.max(...SESSIONS.map((s) => s.days[0]));
   useEffect(() => {
     if (done) return;
     const t = setInterval(() => setNow(Date.now()), 1000);
