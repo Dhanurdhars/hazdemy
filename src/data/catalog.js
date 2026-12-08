@@ -71,9 +71,9 @@ export const COMPANY = {
 // `start` is the first day's start in UTC; the class runs the same hours on `days` consecutive days (3 unless set).
 // US Eastern is EST (UTC−5) and Central European is CET (UTC+1) for all of these dates.
 // A `free` class costs nothing; with a `register` link (its Zoom registration page) the Register buttons open that page
-// instead of the contact form.
+// instead of the contact form. `also` adds the same hours in a second time zone, e.g. '1 pm–9 pm GMT'.
 const ZONES = { EST: 'America/New_York', CET: 'Europe/Berlin' };
-const session = (code, name, ibm, start, hrs, time, tz, instructor, { days: n = 3, free = false, register = '' } = {}) => {
+const session = (code, name, ibm, start, hrs, time, tz, instructor, { days: n = 3, free = false, register = '', also = '' } = {}) => {
   const zone = ZONES[tz], dayLength = hrs * 3600e3;
   const days = Array.from({ length: n }, (_, i) => start + i * 864e5);
   const md = (t, o) => new Intl.DateTimeFormat('en-US', { timeZone: zone, ...o }).format(t);
@@ -83,7 +83,7 @@ const session = (code, name, ibm, start, hrs, time, tz, instructor, { days: n = 
   return {
     id: `${code}-${new Date(first).toISOString().slice(0, 10)}`, code, ibm, name, instructor, free, register,
     days, dayLength, hrs, zone, end: last + dayLength,
-    hours: `${time} ${tz}`,
+    hours: `${time} ${tz}${also ? ` / ${also}` : ''}`,
     dates: n === 1 ? md(first, day) : sameMonth ? `${md(first, day)}–${md(last, { day: 'numeric' })}` : `${md(first, day)} – ${md(last, day)}`,
     when: `${md(first, wday)}${n === 1 ? '' : ` – ${md(last, wday)}`}, ${md(last, { year: 'numeric' })}`,
     length: n === 1 ? `${hrs} hour${hrs === 1 ? '' : 's'}` : `${n} days`,
@@ -101,6 +101,7 @@ export const SESSIONS = [
   session('HAZ-DA-0001', 'IBM DataStage NextGen on IBM Cloud Pak for Data', 'V010001G', Date.UTC(2026, 10, 30, 12), 5, '7 am–12 pm', 'EST', 'Praveen Chinthala'),
   session('HAZ-AT-008', 'IBM webMethods Integration v12.1 Developer', 'V010037G', Date.UTC(2026, 11, 7, 12), 8, '1 pm–9 pm', 'CET', 'Megan Irvine'),
   session('HAZ-DA-0009', 'InfoSphere DataStage 11.7 Developers', 'V010009G', Date.UTC(2026, 11, 7, 7), 5, '8 am–1 pm', 'CET', 'Praveen Chinthala'),
+  session('HAZ-AT-008', 'IBM webMethods Integration v12.1 Developer', 'V010037G', Date.UTC(2026, 11, 14, 13), 8, '8 am–4 pm', 'EST', 'Megan Irvine', { also: '1 pm–9 pm GMT' }),
 ];
 export const bySession = Object.fromEntries(SESSIONS.map((s) => [s.id, s]));
 
