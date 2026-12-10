@@ -39,11 +39,14 @@ export function metaFor(path, { site, course } = {}) {
   if (clean === '/') jsonLd = [organization(site), { '@context': 'https://schema.org', '@type': 'WebSite', name: SITE_NAME, url: `${site}/`, publisher: { '@id': `${site}/#org` } }];
 
   if (!page && course && clean.startsWith('/course/')) {
-    // most descriptions already open with the duration; only short ones get a "3-day Intermediate …" lead-in
-    const lead = `${course.days ? `${course.days}-day ` : ''}${course.level ? `${course.level} ` : ''}instructor-led IBM course`;
+    // Search words people actually type ("<product> training", "course", "instructor-led") go first in the
+    // title and description, ahead of the full official course name.
+    const product = course.product && !/^IBM\b/i.test(course.product) ? `IBM ${course.product}` : course.product;
+    const days = course.days && !/\d+-day/i.test(course.desc) ? `${course.days}-day ` : ''; // most descriptions already say "3-day"
+    const lead = `${product ? `${product} training: ` : ''}${days}${course.level ? `${course.level.toLowerCase()} ` : ''}instructor-led course`;
     page = {
-      title: `${course.name} (${course.code})`,
-      description: clip(String(course.desc).length < 110 ? `${lead}: ${course.desc}` : course.desc, 160),
+      title: `${course.name} Training Course (${course.code})`,
+      description: clip(`${lead}. ${course.desc}`, 160),
       type: 'article',
     };
     const url = `${site}/course/${encodeURIComponent(course.code)}`;

@@ -23,10 +23,11 @@ test('seo: every page has its own title, description and canonical link', () => 
 
 test('seo: course pages carry Course and breadcrumb structured data', () => {
   const m = metaFor('/course/HAZ-AT-008', { site, course });
-  assert.equal(m.title, 'IBM webMethods Integration v12.1 Developer (HAZ-AT-008) | Hazdemy Learning');
+  assert.equal(m.title, 'IBM webMethods Integration v12.1 Developer Training Course (HAZ-AT-008) | Hazdemy Learning');
   assert.equal(m.canonical, 'https://hazdemy.com/course/HAZ-AT-008');
   assert.ok(m.description.length <= 160);
-  assert.doesNotMatch(m.description, /^\d+-day .*\d+-day/); // no "3-day … This 3-day …" repetition
+  assert.match(m.description, /^IBM webMethods Integration training: /); // the search words people type come first
+  assert.doesNotMatch(m.description, /\d+-day .*\d+-day/); // no "3-day … This 3-day …" repetition
   const [c, crumbs] = m.jsonLd;
   assert.deepEqual([c['@type'], c.courseCode, c.provider.name, c.timeRequired], ['Course', 'HAZ-AT-008', 'Hazdemy Learning', 'P3D']);
   assert.equal(crumbs.itemListElement.length, 3);
@@ -42,7 +43,7 @@ test('seo: admin and unknown pages stay out of search results', () => {
 
 test('seo: head tags escape text and keep structured data inert', () => {
   const html = headTags(metaFor('/course/X', { site, course: { ...course, code: 'X', name: 'A "B" <c> & d</script>' } }));
-  assert.match(html, /<title>A &quot;B&quot; &lt;c&gt; &amp; d&lt;\/script&gt; \(X\)/);
+  assert.match(html, /<title>A &quot;B&quot; &lt;c&gt; &amp; d&lt;\/script&gt; Training Course \(X\)/);
   assert.equal((html.match(/<\/script>/g) || []).length, 2); // only the two JSON-LD blocks close; the name can't
 });
 
