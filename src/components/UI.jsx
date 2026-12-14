@@ -95,7 +95,7 @@ export function CTA({
 
 export const Logo = (props) => (
   <Link to="/" className="logo" aria-label="Hazdemy home" {...props}>
-    <img className="logo-dark-text" src="/logo.png" alt="Hazdemy" width="651" height="252" />
-<img className="logo-light-text" src="/logo-light.png" alt="" aria-hidden="true" width="651" height="252" />
+    <img className="logo-dark-text" src="/logo.svg" alt="Hazdemy" width="672" height="180" />
+<img className="logo-light-text" src="/logo-light.svg" alt="" aria-hidden="true" width="672" height="180" />
   </Link>
 );

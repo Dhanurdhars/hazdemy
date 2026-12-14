@@ -79,7 +79,7 @@ export function About() {
         <div className="stats reveal" style={{ marginTop: 0, background: 'var(--line)', borderColor: 'var(--line)' }}>
           {[[COURSES.length, '', 'Courses available'], [98, '%', 'Customer satisfaction'], [3000, '+', 'Training solutions'], [750, '+', 'Expert instructors']].map((s) => (
             <div className="stat" key={s[2]} style={{ background: 'var(--surface)' }}>
-              <b data-count={s[0]} data-suffix={s[1]} style={{ background: 'linear-gradient(100deg,var(--brand),var(--brand-2))', WebkitBackgroundClip: 'text', backgroundClip: 'text' }}>0</b>
+              <b data-count={s[0]} data-suffix={s[1]} style={{ background: 'linear-gradient(100deg,#e31b23,#9e0b13)', WebkitBackgroundClip: 'text', backgroundClip: 'text' }}>0</b>
               <span style={{ color: 'var(--ink-2)' }}>{s[2]}</span>
             </div>
           ))}
