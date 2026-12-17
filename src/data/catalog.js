@@ -4,9 +4,9 @@
 import FALLBACK from './courses.json';
 
 export const AREAS = {
-  Data: { c: '#8e1b1e', d: 'Integrate, govern, analyse and warehouse enterprise data with DataStage, Cloud Pak for Data, Db2, Cognos and more.',
+  Data: { c: '#8e1b1e', d: 'Integrate, govern, analyse and warehouse enterprise data with DataStage, Cloud Pak for Data, Db2, Cognos, ODM and more.',
     i: '<ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v14c0 1.7 3.6 3 8 3s8-1.3 8-3V5"/><path d="M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3"/>' },
-  AI: { c: '#7c3aed', d: 'Administer and operate the watsonx platform — watsonx.ai and watsonx.data — for production AI.',
+  AI: { c: '#7c3aed', d: 'Build agentic AI with Context Cortex, and administer and operate the watsonx platform — watsonx.ai and watsonx.data — for production AI.',
     i: '<path d="M12 2l2.4 5.6L20 10l-5.6 2.4L12 18l-2.4-5.6L4 10l5.6-2.4z"/><path d="M19 16l1 2 2 1-2 1-1 2-1-2-2-1 2-1z"/>' },
   Sustainability: { c: '#14a36b', d: 'Run assets and operations smarter with IBM Maximo Application Suite and Sterling supply chain.',
     i: '<path d="M11 20A7 7 0 0 1 4 13c0-6 7-10 16-10 0 9-4 16-10 16"/><path d="M4 21c4-4 7-7 11-10"/>' },
@@ -63,7 +63,6 @@ export const areaOf = (c) => AREAS[c.area] || AREAS.Data;
 
 export const COMPANY = {
   email: 'training@hazdemy.com',
-  address: '251 Little Falls Drive, Wilmington, Delaware 19808',
   stats: { satisfaction: 98, solutions: 3000, instructors: 750 },
 };
 

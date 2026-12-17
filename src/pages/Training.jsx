@@ -104,7 +104,7 @@ export default function Training() {
 
   // Arriving from the home page's "Public classroom courses" button (after Layout's scroll to top).
   useEffect(() => {
-    if (loc.hash !== '#public-classes' && loc.hash !== '#free-classes') return;
+    if (!['#public-classes', '#free-classes', '#catalog'].includes(loc.hash)) return;
     const t = setTimeout(() => document.getElementById(loc.hash.slice(1))?.scrollIntoView({ behavior: 'smooth', block: 'start' }), 200);
     return () => clearTimeout(t);
   }, [loc.hash]);
@@ -138,7 +138,7 @@ export default function Training() {
     <>
       <PageHead crumbs={[{ label: 'Training' }]} title="Training catalog"
         lead={`${COURSES.length} instructor-led courses from the Hazdemy course directory — with product, course code, duration, description and skill level for every course.`} />
-      <div className="wrap wide"><VirtualClasses free /><VirtualClasses /><div className="catalog">
+      <div className="wrap wide"><VirtualClasses free /><VirtualClasses /><div className="catalog" id="catalog">
         <div className="fpanel reveal">
           <label className="search"><Search /><input value={f.q} onChange={(e) => set('q')(e.target.value)} placeholder="Search by product, course code, name, description or persona" /></label>
           <div className="fgrid">

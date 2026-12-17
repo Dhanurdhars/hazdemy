@@ -898,3 +898,4 @@ section.bot{padding:0}
 .vclass-next-body{padding:28px;display:flex;flex-direction:column;justify-content:center;align-items:flex-start;gap:12px;color:var(--ink-2);line-height:1.6}
 .vclass-next-body p:first-child{font-size:16px;color:var(--ink)}
 @media (max-width:760px){.vclass-next-body{padding:22px}}
+.catalog{scroll-margin-top:calc(96px + var(--ann-h, 0px))}

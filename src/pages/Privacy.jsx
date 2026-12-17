@@ -70,7 +70,7 @@ export default function Privacy() {
         <p>We may update this policy from time to time. When we do, we will change the “Last updated” date at the top of this page.</p>
 
         <h2>Contact</h2>
-        <p>Questions about this policy or your information? Email <Mail />, write to us at {COMPANY.address}, or use our <Link to="/contact">contact page</Link>.</p>
+        <p>Questions about this policy or your information? Email <Mail /> or use our <Link to="/contact">contact page</Link>.</p>
       </div></section>
     </>
   );

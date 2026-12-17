@@ -24,7 +24,6 @@ const clip = (s, n) => { const t = String(s || '').replace(/\s+/g, ' ').trim(); 
 const organization = (site) => ({
   '@context': 'https://schema.org', '@type': 'EducationalOrganization', '@id': `${site}/#org`,
   name: SITE_NAME, url: `${site}/`, logo: `${site}/logo.png`, email: 'training@hazdemy.com',
-  address: { '@type': 'PostalAddress', streetAddress: '251 Little Falls Drive', addressLocality: 'Wilmington', addressRegion: 'DE', postalCode: '19808', addressCountry: 'US' },
 });
 
 /**

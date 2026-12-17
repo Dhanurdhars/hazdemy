@@ -3,19 +3,24 @@ import { Link, useLocation, useSearchParams } from 'react-router-dom';
 import { AREAS, COMPANY, COURSES, byCode, bySession } from '../data/catalog';
 import { subjectFor } from '../lib/format';
 import { PageHead } from '../components/UI';
-import { Arrow, Chat, Check, Mail, Pin } from '../components/Icons';
+import { Arrow, Chat, Check, Mail } from '../components/Icons';
 import PhoneField from '../components/PhoneField';
 import { byCountry, guessCountry } from '../data/countries';
 import { validateEnquiry } from '../../lib/validate.js';
 import { track } from '../lib/consent';
 
 const FAQS = [
-  ['How are courses delivered?', 'Courses are instructor-led and hands-on, combining expert-led sessions with practical labs and exercises. Talk to us about public, private and onsite options for your team.'],
+  ['I need training. How do I register or book private training?', 'Contact training@hazdemy.com to get started today.'],
+  ['How are courses delivered?', 'Courses are instructor-led and hands-on, combining expert-led sessions with practical labs and exercises. Virtual self-paced courses are coming in 2027. Email training@hazdemy.com about public, private and onsite options for you and your team.'],
   ['Which skill level should I choose?', 'Every course is tagged Foundation, Intermediate or Advanced, and lists prerequisites on its page. Our learning paths ladder these levels by role and technology area.'],
   ['Can you tailor a course to our environment?', 'Yes. We build product-specific playbooks around the versions, integrations and use cases you run — and can combine several courses into one program.'],
-  ['How long are the courses?', 'From short one- to two-hour overviews up to five-day deep dives. Each course page shows its duration in days and hours.'],
+  ['How long are the courses?', 'Courses range from short one- to two-hour overviews to five-day deep dives. Each course page shows the duration in days and hours.'],
+  ['Who teaches the courses?', 'Our instructors come from a wide range of backgrounds. From former IBMers to hands-on product users, each brings a unique perspective to the courses they teach.'],
   ['Do you offer support after training?', 'Technical mentorship is part of our approach: ongoing, one-on-one support to help learners apply new skills inside your enterprise.'],
+  ["I do not see courses for a product I'm interested in learning. Can you help?", "Yes. Email training@hazdemy.com and tell us about your training needs. We're happy to help."],
 ];
+// Turns the email address in an answer into a mailto link.
+const withEmailLink = (a) => a.split(/(training@hazdemy\.com)/).map((part, i) => (i % 2 ? <a key={i} href={`mailto:${part}`}>{part}</a> : part));
 
 const MIN_FILL_MS = 3500, TOKEN_REFRESH_MS = 60 * 60 * 1000; // the API ignores forms sent in under 3s; tokens last 2h
 
@@ -159,13 +164,12 @@ export default function Contact() {
         )}
         <div className="info">
           <div className="box reveal"><i><Mail /></i><div><b>Email</b><span><a href={`mailto:${COMPANY.email}`}>{COMPANY.email}</a></span></div></div>
-          <div className="box reveal"><i><Pin /></i><div><b>Office</b><span>{COMPANY.address}</span></div></div>
           <div className="box reveal"><i><Chat /></i><div><b>Request a demo</b><span>See how a tailored Hazdemy program would run for your team.</span></div></div>
         </div>
       </div></div>
       <section className="alt" id="faq"><div className="wrap">
         <div className="sec-head" style={{ justifyContent: 'center', textAlign: 'center' }}><div><span className="eyebrow">FAQ</span><h2>Common questions</h2></div></div>
-        <div className="faq">{FAQS.map(([q, a]) => <details key={q}><summary>{q}</summary><p>{a}</p></details>)}</div>
+        <div className="faq">{FAQS.map(([q, a]) => <details key={q}><summary>{q}</summary><p>{withEmailLink(a)}</p></details>)}</div>
       </div></section>
     </>
   );

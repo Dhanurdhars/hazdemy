@@ -85,7 +85,7 @@ export default function Layout() {
             </div>
             <div><h5>Explore</h5><ul><li><Link to="/">Home</Link></li><li><Link to="/training">Training catalog</Link></li><li><Link to="/paths">Learning paths</Link></li><li><Link to="/services">Enterprise training</Link></li></ul></div>
             <div><h5>Company</h5><ul><li><Link to="/about">About</Link></li><li><Link to="/careers">Careers</Link></li><li><Link to="/contact">Contact</Link></li><li><Link to="/contact#faq">FAQ</Link></li><li><Link to="/privacy">Privacy &amp; Cookie Policy</Link></li></ul></div>
-            <div><h5>Get in touch</h5><ul><li>{COMPANY.address}</li><li><a href={`mailto:${COMPANY.email}`}>{COMPANY.email}</a></li></ul></div>
+            <div><h5>Get in touch</h5><ul><li><a href={`mailto:${COMPANY.email}`}>{COMPANY.email}</a></li></ul></div>
           </div>
           <div className="ftr-bot"><span>All Rights Reserved © {new Date().getFullYear()} Hazdemy · <Link to="/privacy">Privacy &amp; Cookie Policy</Link> · <button className="linkbtn ftr-cookie" onClick={openCookieSettings}>Cookie settings</button></span><span>Empowering Minds. Enabling Futures.</span></div>
         </div>

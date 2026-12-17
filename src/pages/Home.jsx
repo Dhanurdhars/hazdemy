@@ -24,7 +24,7 @@ export default function Home() {
   const [q, setQ] = useState('');
   const classes = openSessions();
   const freeNext = classes.find((s) => s.free); // the hero pill points to the free classes while any are still to come
-  const featured = ['HAZ-AT-008', 'HAZ-DA-0048', 'HAZ-DA-0049'].map((k) => byCode[k]).filter(Boolean);
+  const featured = ['HAZ-AT-008', 'HAZ-DA-0048', 'HAZ-DA-0049', 'HAZ-DA-0001', 'HAZ-SC-0001', 'HAZ-CG-ADM'].map((k) => byCode[k]).filter(Boolean);
   const feat = [...featured, ...COURSES.filter((c) => c.level === 'Advanced' && !featured.includes(c))].slice(0, 6);
 
   return (
@@ -53,7 +53,7 @@ export default function Home() {
                   <Clock />{NEXT_YEAR} public classes coming soon<Arrow />
                 </Link>
               )}
-              <div className="hero-tags reveal">Popular: {['DataStage', 'Cloud Pak for Data', 'Maximo', 'Cognos', 'Guardium'].map((t) => <Link key={t} to={`/training?q=${encodeURIComponent(t)}`}>{t}</Link>)}</div>
+              <div className="hero-tags reveal">Popular: {[['DataStage'], ['Cloud Pak for Data'], ['Maximo'], ['Cognos'], ['Guardium'], ['Agentic AI'], ['Context Cortex', 'Cortex']].map(([t, q = t]) => <Link key={t} to={`/training?q=${encodeURIComponent(q)}#catalog`}>{t}</Link>)}</div>
             </div>
             <GlobeScene />
           </div>
