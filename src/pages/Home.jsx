@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
-import { AREAS, COURSES, PRODUCTS, byCode, count, openSessions, NEXT_YEAR, nextYearComingSoon } from '../data/catalog';
+import { AREAS, POPULAR, COURSES, PRODUCTS, byCode, count, openSessions, NEXT_YEAR, nextYearComingSoon } from '../data/catalog';
 import { AreaIcon, Arrow, Clock } from '../components/Icons';
 import { CourseCard, CTA } from '../components/UI';
 import Stamp from '../components/Stamp';
@@ -53,7 +53,7 @@ export default function Home() {
                   <Clock />{NEXT_YEAR} public classes coming soon<Arrow />
                 </Link>
               )}
-              <div className="hero-tags reveal">Popular: {[['DataStage'], ['Cloud Pak for Data'], ['Maximo'], ['Cognos'], ['Guardium'], ['Agentic AI'], ['Context Cortex', 'Cortex']].map(([t, q = t]) => <Link key={t} to={`/training?q=${encodeURIComponent(q)}#catalog`}>{t}</Link>)}</div>
+              <div className="hero-tags reveal">Popular: {POPULAR.map(({ label, q }) => <Link key={label} to={`/training?q=${encodeURIComponent(q)}#catalog`}>{label}</Link>)}</div>
             </div>
             <GlobeScene />
           </div>

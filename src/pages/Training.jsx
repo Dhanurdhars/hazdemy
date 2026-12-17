@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useState } from 'react';
 import { Link, useLocation, useSearchParams } from 'react-router-dom';
-import { AREAS, COURSES, LEVELS, TRACKS, count, areaOf, openSessions, NEXT_YEAR, nextYearComingSoon } from '../data/catalog';
+import { AREAS, POPULAR, COURSES, LEVELS, TRACKS, count, areaOf, openSessions, NEXT_YEAR, nextYearComingSoon } from '../data/catalog';
 import { hours, askPath, coursePath } from '../lib/format';
 import { AskButton, CourseCard, LevelBars, PageHead } from '../components/UI';
 import { Arrow, Clock, Download, Grid, Search, Table } from '../components/Icons';
@@ -32,6 +32,9 @@ function toCSV(list) {
   const rows = [COLS.filter((c) => c.csv !== false).map((c) => c.t)].concat(list.map((c) => [c.product, c.code, c.name, c.days, c.desc, c.level]));
   return '﻿' + rows.map((r) => r.map(cell).join(',')).join('\r\n');
 }
+
+// Everything the search box looks through for a course.
+const searchText = (c) => [c.name, c.code, c.product, c.desc, c.area, c.level, c.prereq.join(' '), c.persona.join(' ')].join(' ').toLowerCase();
 
 function Chips({ value, onChange, options }) {
   return (
@@ -117,7 +120,7 @@ export default function Training() {
   const list = useMemo(() => {
     const q = f.q.trim().toLowerCase();
     const r = COURSES.filter((c) => (!f.area || c.area === f.area) && (!f.level || c.level === f.level) && inDur(c.days, f.dur) && (!f.track || c.tracks.includes(f.track))
-      && (!q || [c.name, c.code, c.product, c.desc, c.area, c.level, c.prereq.join(' '), c.persona.join(' ')].join(' ').toLowerCase().includes(q)));
+      && (!q || searchText(c).includes(q)));
     const { k, dir } = sort;
     return r.sort((a, b) => {
       const x = k === 'days' ? (a.days ?? 0) - (b.days ?? 0) : k === 'level' ? LEVELS.indexOf(a.level) - LEVELS.indexOf(b.level) : String(a[k]).localeCompare(String(b[k]), undefined, { numeric: true });
@@ -143,6 +146,7 @@ export default function Training() {
           <label className="search"><Search /><input value={f.q} onChange={(e) => set('q')(e.target.value)} placeholder="Search by product, course code, name, description or persona" /></label>
           <div className="fgrid">
             <div className="fgroup"><h4>Area</h4><Chips value={f.area} onChange={set('area')} options={[['', 'All'], ...Object.keys(AREAS).map((a) => [a, a, count('area', a)])]} /></div>
+            <div className="fgroup"><h4>Popular</h4><Chips value={f.q.trim().toLowerCase()} onChange={(v) => set('q')(f.q.trim().toLowerCase() === v ? '' : POPULAR.find((p) => p.q.toLowerCase() === v).q)} options={POPULAR.map((p) => [p.q.toLowerCase(), p.label, COURSES.filter((c) => searchText(c).includes(p.q.toLowerCase())).length])} /></div>
             <div className="fgroup"><h4>Skill level</h4><Chips value={f.level} onChange={set('level')} options={[['', 'All'], ...LEVELS.map((l) => [l, l, count('level', l)])]} /></div>
             <div className="fgroup"><h4>Duration</h4><Chips value={f.dur} onChange={set('dur')} options={[['', 'Any'], ...DUR]} /></div>
             <div className="fgroup"><h4>Role track</h4><Chips value={f.track} onChange={set('track')} options={[['', 'All'], ...Object.entries(TRACKS).map(([k, t]) => [k, t.name])]} /></div>

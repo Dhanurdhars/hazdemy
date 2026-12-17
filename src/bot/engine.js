@@ -1,6 +1,6 @@
 // Haz course-advisor engine: intent parsing, fuzzy course search, guided flow, FAQ and comparisons.
 // UI-agnostic — the React component supplies `say(html, chips, cls)` and `navigate(path)`.
-import { AREAS, LEVELS, TRACKS, COURSES, byCode, count, openSessions, NEXT_YEAR, nextYearComingSoon } from '../data/catalog';
+import { AREAS, POPULAR, LEVELS, TRACKS, COURSES, byCode, count, openSessions, NEXT_YEAR, nextYearComingSoon } from '../data/catalog';
 import { esc, dur, hours, lvlBarsHtml as lvlBars } from '../lib/format';
 
 export function createEngine({ say, navigate }) {
@@ -136,7 +136,7 @@ const FAQ=[
   [/\b(contact|email|phone|call|address|office|reach|talk to|human|person|someone|sales)\b/i,()=>say("You can reach the team at <a class='lnk' href='mailto:training@hazdemy.com'>training@hazdemy.com</a>. Want me to open the contact form?",['Open contact form'])],
   [/\b(who are you|what are you|what can you do|help|how does this work|commands)\b/i,()=>help()],
   [/\b(about hazdemy|who is hazdemy|company|why hazdemy)\b/i,()=>say(`Hazdemy is a global IT training partner — <b>98%</b> customer satisfaction, <b>3,000+</b> tailored training solutions and <b>750+</b> expert instructors. Today we offer <b>${COURSES.length}</b> courses across ${Object.keys(AREAS).length} technology areas.`,['Browse all areas','Help me choose'])],
-  [/\b(areas|categories|topics|what do you (teach|offer)|catalog|catalogue|all courses|browse)\b/i,()=>say(`We teach across ${Object.keys(AREAS).length} areas:<ul>${Object.keys(AREAS).map(a=>`<li><b>${a}</b> — ${count('area',a)} courses</li>`).join('')}</ul>`,Object.keys(AREAS))],
+  [/\b(areas|categories|topics|what do you (teach|offer)|catalog|catalogue|all courses|browse)\b/i,()=>say(`We teach across ${Object.keys(AREAS).length} areas:<ul>${Object.keys(AREAS).map(a=>`<li><b>${a}</b> — ${count('area',a)} courses</li>`).join('')}</ul>Popular: ${POPULAR.map(p=>p.label).join(', ')}.`,[...Object.keys(AREAS),...POPULAR.map(p=>p.label)])],
   [/\b(levels?|difficulty)\b/i,()=>say(`Courses are tagged <b>Foundation</b> (${count('level','Foundation')}), <b>Intermediate</b> (${count('level','Intermediate')}) and <b>Advanced</b> (${count('level','Advanced')}). Every course page lists prerequisites.`,['Foundation courses','Advanced courses'])],
 ];
 /* ---------- scheduled public virtual classes ---------- */

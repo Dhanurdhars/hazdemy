@@ -18,6 +18,9 @@ export const AREAS = {
     i: '<rect x="3" y="3" width="18" height="7" rx="2"/><rect x="3" y="14" width="18" height="7" rx="2"/><path d="M7 6.5h.01M7 17.5h.01"/>' },
 };
 
+// Popular topics: [label, search words]. Shown on the home page, the Training filters and in the chatbot.
+export const POPULAR = [['DataStage'], ['Cloud Pak for Data'], ['Maximo'], ['Cognos'], ['Guardium'], ['Agentic AI'], ['Context Cortex', 'Cortex']].map(([label, q = label]) => ({ label, q }));
+
 export const LEVELS = ['Foundation', 'Intermediate', 'Advanced'];
 
 export const TRACKS = {
