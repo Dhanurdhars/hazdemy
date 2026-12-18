@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useState } from 'react';
 import { Link, useLocation, useSearchParams } from 'react-router-dom';
-import { AREAS, POPULAR, COURSES, LEVELS, TRACKS, count, areaOf, openSessions, NEXT_YEAR, nextYearComingSoon } from '../data/catalog';
+import { AREAS, POPULAR, COURSES, LEVELS, TRACKS, count, areaOf, openSessions, NEXT_YEAR, nextYearComingSoon, PROMO, promoOn } from '../data/catalog';
 import { hours, askPath, coursePath } from '../lib/format';
 import { AskButton, CourseCard, LevelBars, PageHead } from '../components/UI';
 import { Arrow, Clock, Download, Grid, Search, Table } from '../components/Icons';
@@ -56,8 +56,11 @@ function VirtualClasses({ free = false }) {
   const soon = !free && nextYearComingSoon();
   if (!list.length) return soon ? <ComingSoon /> : null;
   const now = monthName(Date.now());
-  const months = [...new Set(list.map((s) => monthName(s.days[0])))].map((m) => (m === now ? 'this month' : `in ${m}`));
+  const ms = [...new Set(list.map((s) => monthName(s.days[0])))].map((m) => (m === now ? 'this month' : m));
+  const months = [ms.length > 1 ? `${ms.slice(0, -1).join(', ')} and ${ms.at(-1)}` : ms[0]].map((m) => (m.startsWith('this') ? m : `in ${m}`));
   const id = free ? 'free-classes' : 'public-classes';
+  // One block per course, its dates in order, so a course with several dates is named once.
+  const groups = Object.values(list.reduce((m, s) => ((m[s.code] ||= []).push(s), m), {}));
   return (
     <section className={`vclass reveal ${free ? 'free' : ''}`} id={id} aria-labelledby={`${id}-h`}>
       <div className="vclass-head">
@@ -67,16 +70,31 @@ function VirtualClasses({ free = false }) {
         <p>{free
           ? 'Short live sessions on Zoom, free and open to everyone. Register on Zoom to get your joining link.'
           : 'Instructor-led online classes open to individuals and small teams. Pick a date and enroll — we will confirm your seat and send joining details.'}</p>
+        {!free && promoOn() && (
+          <div className="promo-card" title={PROMO.text}>
+            <span className="pc-tag">Limited-time offer</span>
+            <b className="pc-big">25%<small>off</small></b>
+            <p>every public virtual class purchased before <strong>December 31</strong></p>
+            <span className="pc-ends"><Clock />Offer ends 12/31 · applies to all dates listed</span>
+          </div>
+        )}
         {soon && <p className="vclass-soon"><b>Last classes of {NEXT_YEAR - 1}.</b> Our {NEXT_YEAR} public virtual classroom schedule is coming soon — check back soon!</p>}
       </div>
-      <ul className="vclass-list">{list.map((s) => (
-        <li key={s.id}>
-          <span className="vd"><b>{s.dates}</b><small>{s.length}{s.free && ' · Free'}</small></span>
-          <span className="vn"><Link to={coursePath(s)}>{s.name}</Link><small>{s.code}{s.ibm && ` · IBM ${s.ibm}`}{s.instructor && ` · with ${s.instructor}`}{s.register && ' · on Zoom'}</small></span>
-          <span className="vt"><Clock />{s.hours}</span>
-          <EnrollLink className="btn btn-primary sm" s={s}> <Arrow /></EnrollLink>
-        </li>
-      ))}</ul>
+      <div className="vgroups">{groups.map((g) => (
+        <div className="vgroup" key={g[0].code}>
+          <div className="vg-head">
+            <Link to={coursePath(g[0])}>{g[0].name}</Link>
+            <small>{g[0].code}{g[0].ibm && ` · IBM ${g[0].ibm}`}{g[0].instructor && ` · with ${g[0].instructor}`}{g[0].register && ' · on Zoom'}</small>
+          </div>
+          <ul className="vg-dates">{g.map((s) => (
+            <li key={s.id}>
+              <span className="vd"><b>{s.dates}</b><small>{s.length}{s.free && ' · Free'}</small></span>
+              <span className="vt"><Clock />{s.hours}</span>
+              <EnrollLink className="btn btn-primary sm" s={s}> <Arrow /></EnrollLink>
+            </li>
+          ))}</ul>
+        </div>
+      ))}</div>
     </section>
   );
 }

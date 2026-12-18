@@ -1,6 +1,6 @@
 // Haz course-advisor engine: intent parsing, fuzzy course search, guided flow, FAQ and comparisons.
 // UI-agnostic — the React component supplies `say(html, chips, cls)` and `navigate(path)`.
-import { AREAS, POPULAR, LEVELS, TRACKS, COURSES, byCode, count, openSessions, NEXT_YEAR, nextYearComingSoon } from '../data/catalog';
+import { AREAS, POPULAR, LEVELS, TRACKS, COURSES, byCode, count, openSessions, NEXT_YEAR, nextYearComingSoon, PROMO, promoOn } from '../data/catalog';
 import { esc, dur, hours, lvlBarsHtml as lvlBars } from '../lib/format';
 
 export function createEngine({ say, navigate }) {
@@ -160,7 +160,7 @@ function upcoming(code){
   const paid=all.filter((s)=>!s.free);
   if(!paid.length)return freeClasses();
   const codes=new Set(paid.map((s)=>s.code));if(codes.size===1)st.ctx=byCode[paid[0].code]||st.ctx;
-  return say(`📅 <b>Upcoming public virtual classes</b> — live and instructor-led, Nov–Dec 2026:${paid.map(sessionCard).join('')}${nextYearComingSoon()?`<p style="margin-top:8px">These are our last public classes of ${NEXT_YEAR-1}. The <b>${NEXT_YEAR} schedule is coming soon</b> — check back soon!</p>`:''}`,[...freeChip(),'Help me choose','Get details'],'wide');
+  return say(`📅 <b>Upcoming public virtual classes</b> — live and instructor-led:${promoOn()?`<p style="margin-top:6px">🏷️ <b>${PROMO.short}</b> — ${PROMO.text}.</p>`:''}${paid.map(sessionCard).join('')}${nextYearComingSoon()?`<p style="margin-top:8px">These are our last public classes of ${NEXT_YEAR-1}. The <b>${NEXT_YEAR} schedule is coming soon</b> — check back soon!</p>`:''}`,[...freeChip(),'Help me choose','Get details'],'wide');
 }
 /** The free classes still to come. */
 function freeClasses(){
@@ -238,7 +238,7 @@ function greet(path=''){
   const all=openSessions(),mine=c?openSessions(c.code):[],paid=all.filter((s)=>!s.free),free=all.filter((s)=>s.free);
   if(mine.length){st.ctx=c;const s=mine[0];return say(`Hi! I'm <b>Haz</b>. <b>${esc(c.name)}</b> has a ${s.free?'free live':'public virtual'} class coming up — <b>${esc(s.dates)}</b>, ${esc(s.hours)}${s.instructor?`, with ${esc(s.instructor)}`:''}${mine.length>1?`, and ${mine.length-1} more date${mine.length>2?'s':''}`:''}. Want the schedule, prerequisites or who it's for?`,['Class schedule','Prerequisites?','Who should attend?','Get details'])}
   if(c){st.ctx=c;return say(`Hi! I'm <b>Haz</b>. I see you're looking at <b>${esc(c.name)}</b>. Want the prerequisites, who it's for, or full details?`,['Prerequisites?','Who should attend?','Similar courses','Get details'])}
-  return say(`Hi! I'm <b>Haz</b>, Hazdemy's course advisor 👋<br>Tell me what you'd like to learn — a product, a skill or your role — and I'll find the right course from our ${COURSES.length}.${paid.length?`<br><br>📅 <b>Upcoming training:</b> ${paid.length} public virtual class${paid.length>1?'es':''}, starting ${esc(paid[0].dates)} with ${esc(paid[0].name)}`:''}${!paid.length&&nextYearComingSoon()?`<br><br>📅 <b>${NEXT_YEAR} public virtual classes:</b> coming soon — check back soon!`:''}${free.length?`<br>🎁 <b>Free live classes:</b> ${esc(free[0].name)} on Zoom — ${free.map((s)=>esc(s.dates)).join(' and ')}`:''}`,[...classChip(),'Help me choose','Browse all areas','Get details']);
+  return say(`Hi! I'm <b>Haz</b>, Hazdemy's course advisor 👋<br>Tell me what you'd like to learn — a product, a skill or your role — and I'll find the right course from our ${COURSES.length}.${paid.length?`<br><br>📅 <b>Upcoming training:</b> ${paid.length} public virtual class${paid.length>1?'es':''}, starting ${esc(paid[0].dates)} with ${esc(paid[0].name)}${promoOn()?`<br>🏷️ <b>${PROMO.short}</b> — ${PROMO.text}.`:''}`:''}${!paid.length&&nextYearComingSoon()?`<br><br>📅 <b>${NEXT_YEAR} public virtual classes:</b> coming soon — check back soon!`:''}${free.length?`<br>🎁 <b>Free live classes:</b> ${esc(free[0].name)} on Zoom — ${free.map((s)=>esc(s.dates)).join(' and ')}`:''}`,[...classChip(),'Help me choose','Browse all areas','Get details']);
 }
 
 return { reply, greet, state: st };

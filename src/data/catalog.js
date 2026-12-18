@@ -71,7 +71,7 @@ export const COMPANY = {
 
 // Public virtual classes, in date order. Each is announced (banner, course page, catalog, chatbot) until its first day starts.
 // `start` is the first day's start in UTC; the class runs the same hours on `days` consecutive days (3 unless set).
-// US Eastern is EST (UTC−5) and Central European is CET (UTC+1) for all of these dates.
+// US Eastern is EST (UTC−5) and Central European is CET (UTC+1) for all of these dates (US clocks change on Mar 14, 2027 and EU clocks on Mar 28, 2027).
 // A `free` class costs nothing; with a `register` link (its Zoom registration page) the Register buttons open that page
 // instead of the contact form. `also` adds the same hours in a second time zone, e.g. '1 pm–9 pm GMT'.
 const ZONES = { EST: 'America/New_York', CET: 'Europe/Berlin' };
@@ -95,6 +95,8 @@ const session = (code, name, ibm, start, hrs, time, tz, instructor, { days: n = 
 const AT013 = ['HAZ-AT-013', 'IBM webMethods Integration : What’s New in v12.1', ''];
 const ZOOM_AT013_NOV19 = 'https://us06web.zoom.us/meeting/register/27DnIfxhQ-SWiBu9yfOjMg';
 const ZOOM_AT013_NOV24 = 'https://us06web.zoom.us/meeting/register/aTNztq3BS4ij1Bnyd2qFJA';
+const [AT008, WM] = ['HAZ-AT-008', 'IBM webMethods Integration v12.1 Developer'];
+const [DA0009, DS] = ['HAZ-DA-0009', 'InfoSphere DataStage 11.7 Developers'];
 export const SESSIONS = [
   session('HAZ-AT-008', 'IBM webMethods Integration v12.1 Developer', 'V010037G', Date.UTC(2026, 10, 16, 12), 8, '7 am–3 pm', 'EST', 'Megan Irvine'),
   session(...AT013, Date.UTC(2026, 10, 19, 15), 1, '10–11 am', 'EST', 'Megan Irvine', { days: 1, free: true, register: ZOOM_AT013_NOV19 }),
@@ -104,7 +106,21 @@ export const SESSIONS = [
   session('HAZ-AT-008', 'IBM webMethods Integration v12.1 Developer', 'V010037G', Date.UTC(2026, 11, 7, 12), 8, '1 pm–9 pm', 'CET', 'Megan Irvine'),
   session('HAZ-DA-0009', 'InfoSphere DataStage 11.7 Developers', 'V010009G', Date.UTC(2026, 11, 7, 7), 5, '8 am–1 pm', 'CET', 'Praveen Chinthala'),
   session('HAZ-AT-008', 'IBM webMethods Integration v12.1 Developer', 'V010037G', Date.UTC(2026, 11, 14, 13), 8, '8 am–4 pm', 'EST', 'Megan Irvine', { also: '1 pm–9 pm GMT' }),
+  // 2027 classes (times as confirmed in UTC)
+  session(AT008, WM, 'V010037G', Date.UTC(2027, 0, 11, 13), 8, '8 am–4 pm', 'EST', 'Megan Irvine', { also: '1 pm–9 pm UTC' }),
+  session(DA0009, DS, 'V010009G', Date.UTC(2027, 0, 18, 8), 5, '9 am–2 pm', 'CET', 'Praveen Chinthala', { days: 4, also: '8 am–1 pm UTC' }),
+  session(AT008, WM, 'V010037G', Date.UTC(2027, 0, 19, 14), 8, '9 am–5 pm', 'EST', 'Megan Irvine', { also: '2 pm–10 pm UTC' }),
+  session(DA0009, DS, 'V010009G', Date.UTC(2027, 1, 1, 14), 5, '9 am–2 pm', 'EST', 'Praveen Chinthala', { days: 4, also: '2 pm–7 pm UTC' }),
+  session(AT008, WM, 'V010037G', Date.UTC(2027, 1, 9, 14), 8, '9 am–5 pm', 'EST', 'Megan Irvine', { also: '2 pm–10 pm UTC' }),
+  session(DA0009, DS, 'V010009G', Date.UTC(2027, 1, 15, 8), 5, '9 am–2 pm', 'CET', 'Praveen Chinthala', { days: 4, also: '8 am–1 pm UTC' }),
+  session(AT008, WM, 'V010037G', Date.UTC(2027, 2, 8, 13), 8, '8 am–4 pm', 'EST', 'Megan Irvine', { also: '1 pm–9 pm UTC' }),
+  session(DA0009, DS, 'V010009G', Date.UTC(2027, 2, 15, 8), 5, '9 am–2 pm', 'CET', 'Praveen Chinthala', { days: 4, also: '8 am–1 pm UTC' }),
 ];
+
+// Promotion shown on the class banner, the Training page, course pages, the home page and in the chatbot
+// next to public (paid) classes, until `ends` (end of Dec 31, 2026, US Eastern time). It then disappears by itself.
+export const PROMO = { short: '25% off', text: '25% discount if purchased before 12/31', ends: Date.UTC(2027, 0, 1, 5) };
+export const promoOn = (now = Date.now()) => now < PROMO.ends;
 export const bySession = Object.fromEntries(SESSIONS.map((s) => [s.id, s]));
 
 // Next year's public virtual classes are announced as "coming soon" (Training page, home page, chatbot)

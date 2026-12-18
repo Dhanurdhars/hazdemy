@@ -1,5 +1,5 @@
 import { Link, useParams } from 'react-router-dom';
-import { COURSES, TRACKS, byCode, areaOf, openSessions } from '../data/catalog';
+import { COURSES, TRACKS, byCode, areaOf, openSessions, PROMO, promoOn } from '../data/catalog';
 import { dur, hours, askPath } from '../lib/format';
 import { CourseCard, CTA, LevelBars, PageHead } from '../components/UI';
 import { Arrow, Book, Check, Clock, Key, Mentor, Target, Users } from '../components/Icons';
@@ -19,7 +19,7 @@ function Session({ s, now, next }) {
       <div className="sched-head">
         <div>
           <span className="eyebrow">{next ? `Next ${s.free ? 'free ' : ''}public class` : 'Also scheduled'} <span className={`st ${p.live ? 'live' : ''}`}>{p.live ? (s.days.length > 1 ? `Live now · Day ${p.day}` : 'Live now') : 'Upcoming'}</span></span>
-          <b>{f.format(first)}{last !== first && ` – ${f.format(last)}`}, 2026</b>
+          <b>{f.format(first)}{last !== first && ` – ${f.format(last)}`}, {new Date(last).getUTCFullYear()}</b>
         </div>
         <Countdown s={s} p={p} />
       </div>
@@ -34,10 +34,34 @@ function Session({ s, now, next }) {
   );
 }
 
+/** A later date of the same course: one compact row (instructor, length and IBM code are as in the card above). */
+function MoreDate({ s }) {
+  const first = s.days[0], last = s.days[s.days.length - 1], f = dayFmt(s);
+  return (
+    <li>
+      <span className="md-d"><b>{f.format(first)}{last !== first && ` – ${f.format(last)}`}, {new Date(last).getUTCFullYear()}</b><small>{s.length}{s.instructor && ` · ${s.instructor}`}</small></span>
+      <span className="md-t"><Clock /><span>{s.hours}<small>Your time: {localFmt.format(first)} – {localFmt.format(first + s.dayLength)} {tzName(first)}</small></span></span>
+      <EnrollLink className="btn btn-primary sm" s={s}> <Arrow /></EnrollLink>
+    </li>
+  );
+}
+
 function Schedule({ list, now }) {
   return (
     <div className="dsec reveal" id="schedule"><h2><i><Clock /></i>Schedule</h2>
-      <div className="sched-list">{list.map((s, i) => <Session key={s.id} s={s} now={now} next={i === 0} />)}</div>
+      {list.some((s) => !s.free) && promoOn(now) && (
+        <div className="promo-bar" title={PROMO.text}>
+          <b>25%<small>off</small></b>
+          <span>Every public virtual class purchased before <strong>December 31</strong><small>Applies to all dates below</small></span>
+        </div>
+      )}
+      <Session s={list[0]} now={now} next />
+      {list.length > 1 && (
+        <div className="sched-more">
+          <h3>More dates</h3>
+          <ul>{list.slice(1).map((s) => <MoreDate key={s.id} s={s} />)}</ul>
+        </div>
+      )}
     </div>
   );
 }

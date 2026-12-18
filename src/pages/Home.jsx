@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
-import { AREAS, POPULAR, COURSES, PRODUCTS, byCode, count, openSessions, NEXT_YEAR, nextYearComingSoon } from '../data/catalog';
+import { AREAS, POPULAR, COURSES, PRODUCTS, byCode, count, openSessions, NEXT_YEAR, nextYearComingSoon, PROMO, promoOn } from '../data/catalog';
 import { AreaIcon, Arrow, Clock } from '../components/Icons';
 import { CourseCard, CTA } from '../components/UI';
 import Stamp from '../components/Stamp';
@@ -36,7 +36,9 @@ export default function Home() {
             <div>
               {freeNext
                 ? <Link className="pill free-stamp reveal" to="/training#free-classes" title="See the free live classes"><Stamp word="FREE" /><span>{freeNext.name} · {classes.filter((s) => s.free).map((s) => s.dates).join(" & ")}</span></Link>
-                : <span className="pill reveal"><b>New</b><span>watsonx.ai &amp; watsonx.data administration courses</span></span>}
+                : promoOn() && classes.some((s) => !s.free)
+                  ? <Link className="pill promo-pill reveal" to="/training#public-classes" title={PROMO.text}><b>25% off</b><span>Public virtual classes purchased before 12/31</span></Link>
+                  : <span className="pill reveal"><b>New</b><span>watsonx.ai &amp; watsonx.data administration courses</span></span>}
               <h1 className="reveal"><span className="ln">Empowering minds.</span><span className="ln">Enabling futures.</span></h1>
               <p className="sub reveal">Hands-on training in <span className="rotator">{ROTATE.map((w) => <span key={w} className="grad">{w}</span>)}</span></p>
               <p className="lead reveal">Training designed around real delivery. Hazdemy takes your teams from fundamentals to applied, production-ready skills across the IBM technology portfolio — with labs, mentorship and capstones that produce working results.</p>

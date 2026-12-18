@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
-import { SESSIONS, openSessions } from '../data/catalog';
+import { PROMO, SESSIONS, openSessions, promoOn } from '../data/catalog';
 import { askPath, coursePath } from '../lib/format';
 import { Arrow, Close, Next, Prev } from './Icons';
 
@@ -87,6 +87,7 @@ export default function ClassBanner() {
       <div className="wrap">
         <Link key={s.id} className="ann-main" to={coursePath(s)} title={`${s.name} (${s.code}) — view course and schedule`}>
           <span className={`ann-tag ${p.live ? 'live' : ''}`}>{p.live ? 'Live' : s.free ? 'Free virtual class' : 'Upcoming training'}</span>
+          {!s.free && promoOn(now) && <span className="ann-promo" title={PROMO.text}>{PROMO.short} before 12/31</span>}
           <span className="ann-txt">
             <b className="ann-name">{s.name}</b>
             <span className="ann-meta">{s.instructor && <span className="ins"> · with {s.instructor}</span>} · {s.dates}<span className="hrs"> · {s.hours}</span></span>
